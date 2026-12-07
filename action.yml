@@ -27,8 +27,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - if: ${{ !inputs.extensions }}
-      run: pip install pytest ${{ inputs.extensions }}
+    - run: pip install pytest ${{ inputs.extensions }}
       shell: bash
 
     - run: pytest ${{ inputs.options }} --junit-xml=.test_report.xml ${{ inputs.paths }}
