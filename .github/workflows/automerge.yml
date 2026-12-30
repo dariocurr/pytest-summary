@@ -46,8 +46,8 @@ jobs:
             exit 0
           fi
 
-          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$number/files?per_page=100" --jq '.[].filename')
-          if grep -qx 'action.yml' <<< "$files"; then
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$number/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')
+          if grep -qxE 'action\.ya?ml' <<< "$files"; then
             echo "::notice::Pull request $number changes action.yml: merge it by hand to release it"
             exit 0
           fi
