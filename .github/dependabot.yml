@@ -1,7 +1,11 @@
 version: 2
 
+# The cooldown leaves a week for a bad release to be noticed. Updates to action.yml wait for a person,
+# and so may the ones to workflow files (automerge.yml).
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: daily
+    cooldown:
+      default-days: 7

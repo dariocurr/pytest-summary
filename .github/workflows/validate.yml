@@ -4,13 +4,17 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - dev*
+      - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
   validate:
     permissions:
       contents: read
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@main
 
@@ -20,7 +24,7 @@ jobs:
           python-version: "3.12"
 
       - name: run tests
-        uses: dariocurr/pytest-summary@main
+        uses: ./
         with:
           extensions: pytest-asyncio
           options: -x
