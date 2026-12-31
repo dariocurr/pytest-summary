@@ -1,0 +1,28 @@
+name: automerge
+
+# Merges pull requests by themselves once their checks are green. The rules are in the shared workflow:
+# https://github.com/dariocurr/.github/blob/main/.github/workflows/automerge.yml
+# Changes to action.yml wait for a person: merging them by hand publishes a release (release.yml), which
+# an automatic merge would not start. The hook updates of pre-commit.ci merge without a cooldown: they
+# do not reach the users of the action.
+on:
+  workflow_run:
+    workflows:
+      - validate
+    types:
+      - completed
+
+permissions:
+  actions: write
+  checks: read
+  contents: write
+  pull-requests: read
+  statuses: read
+
+jobs:
+  merge:
+    uses: dariocurr/.github/.github/workflows/automerge.yml@main
+    with:
+      manual_paths: ^action\.ya?ml$
+      pre_commit_ci: true
+      start_workflows: validate.yml

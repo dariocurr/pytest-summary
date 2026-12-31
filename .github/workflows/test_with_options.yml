@@ -1,9 +1,9 @@
 name: "[TEST] with options"
 
 on:
-  push:
+  pull_request:
     branches:
-      - dev*
+      - main
 
   workflow_dispatch:
 
@@ -12,6 +12,7 @@ jobs:
     permissions:
       contents: read
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@main
 
@@ -21,7 +22,7 @@ jobs:
           python-version: "3.12"
 
       - name: run tests
-        uses: dariocurr/pytest-summary@main
+        uses: ./
         with:
           extensions: pytest-asyncio
           options: -vv -s
